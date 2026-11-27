@@ -27,7 +27,7 @@ resource "aws_instance" "example" {
 }
 
 
-Use Variables:
+Step2: Use Variables
 
 variables.tf
 
@@ -101,6 +101,7 @@ output "instance_type" {
 output "ami_id" {
   value = aws_instance.example.ami
 }
+
 
 step4: Create the S3 Bucket and update terraform backend
 aws s3 mb s3://my-terraform-state-bucket --region ap-south-1
