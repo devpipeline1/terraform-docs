@@ -102,5 +102,8 @@ output "ami_id" {
   value = aws_instance.example.ami
 }
 
+step4: Create the S3 Bucket
+aws s3 mb s3://my-terraform-state-bucket --region ap-south-1
 
+update
 
