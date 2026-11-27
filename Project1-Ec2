@@ -102,8 +102,28 @@ output "ami_id" {
   value = aws_instance.example.ami
 }
 
-step4: Create the S3 Bucket
+step4: Create the S3 Bucket and update terraform backend
 aws s3 mb s3://my-terraform-state-bucket --region ap-south-1
 
-update
+Update Your Terraform Backend
+terraform {
+  backend "s3" {
+    bucket         = "my-terraform-state-bucket"
+    key            = "ec2/terraform.tfstate"
+    region         = "ap-south-1"
+    encrypt        = true
+  }
+}
 
+
+step5: Create Dynamodb table and update 
+
+terraform {
+  backend "s3" {
+    bucket         = "my-terraform-state-bucket"
+    key            = "ec2/terraform.tfstate"
+    region         = "ap-south-1"
+    dynamodb_table = "terraform-locks"
+    encrypt        = true
+  }
+}
