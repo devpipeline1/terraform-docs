@@ -1,0 +1,106 @@
+Step1:
+
+$ cat main.tf
+terraform {
+  required_version = ">= 1.10.0"
+
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 6.0"
+    }
+  }
+}
+provider "aws" {
+  region = "ap-south-1"
+}
+
+resource "aws_instance" "example" {
+  ami           = "ami-0c1a7f89451184c8b" # Amazon Linux 2 AMI (replace with valid AMI in ap-south-1)
+  instance_type = "t3.micro"
+
+  tags = {
+    Name        = "Terraform-EC2-Test"
+    app         = "myapp"
+    dep         = "database"
+  }
+}
+
+
+Use Variables:
+
+variables.tf
+
+variable "aws_region" {
+  description = "AWS region"
+  type        = string
+  default     = "ap-south-1"
+}
+
+variable "instance_type" {
+  description = "EC2 instance type"
+  type        = string
+  default     = "t3.micro"
+}
+
+variable "instance_name" {
+  description = "EC2 instance name"
+  type        = string
+  default     = "terraform-demo-ec2"
+}
+
+
+$ cat main.tf
+terraform {
+  required_version = ">= 1.10.0"
+
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 6.0"
+    }
+  }
+}
+provider "aws" {
+  region = var.aws_region
+}
+
+resource "aws_instance" "example" {
+  ami           = "ami-0c1a7f89451184c8b" # Amazon Linux 2 AMI (replace with valid AMI in ap-south-1)
+  instance_type = var.instance_type
+
+  tags = {
+    Name        = "Terraform-EC2-Test"
+    app         = "myapp"
+    dep         = "database"
+  }
+}
+
+
+Step3: add output.tf
+
+$ cat output.tf
+output "instance_id" {
+  description = "EC2 instance ID"
+  value       = aws_instance.example.id
+}
+output "Region" {
+  description = "Region of Ec2"
+  value       = aws_instance.example.region
+}
+
+output "instance_public_ip" {
+  description = "EC2 public IP"
+  value       = aws_instance.example.public_ip
+}
+
+output "instance_type" {
+  value = aws_instance.example.instance_type
+}
+
+output "ami_id" {
+  value = aws_instance.example.ami
+}
+
+
+
