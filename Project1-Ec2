@@ -115,7 +115,7 @@ output "ami_id" {
 
 step4: Create the S3 Bucket and update terraform backend
 ========================================================
-aws s3 mb s3://my-terraform-state-bucket --region ap-south-1
+aws s3 mb s3://my-devpipeline1-state-bucket-2026 --region ap-south-1
 
 Update Your Terraform Backend
 =============================
