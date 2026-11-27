@@ -119,14 +119,12 @@ aws s3 mb s3://my-devpipeline1-state-bucket-2026 --region ap-south-1
 
 Update Your Terraform Backend
 =============================
-terraform {
   backend "s3" {
-    bucket         = "my-terraform-state-bucket"
+    bucket         = "my-devpipeline1-state-bucket-2026"
     key            = "ec2/terraform.tfstate"
     region         = "ap-south-1"
     encrypt        = true
   }
-}
 
 
 step5: Create Dynamodb table (for state file locking) and updat Terraform Backend
@@ -140,29 +138,28 @@ aws dynamodb create-table \
   --region ap-south-1
 
 
-terraform {
+
   backend "s3" {
-    bucket         = "my-terraform-state-bucket"
+    bucket         = "my-devpipeline1-state-bucket-2026"
     key            = "ec2/terraform.tfstate"
     region         = "ap-south-1"
     dynamodb_table = "terraform-locks"
     encrypt        = true
   }
-}
 
 ====================================
 Modern Terraform locking alternative
 ====================================
 DynamoDB-based state locking is deprecated. HashiCorp recommends native S3 locking using use_lockfile = true
 
-terraform {
+#terraform {
   backend "s3" {
-    bucket       = "YOUR_BUCKET_NAME"
+    bucket       = "my-devpipeline1-state-bucket-2026"
     key          = "ec2-demo/terraform.tfstate"
     region       = "ap-south-1"
     encrypt      = true
     use_lockfile = true
-  }
+ # }
 }
 
 
